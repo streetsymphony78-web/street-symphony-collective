@@ -5,9 +5,8 @@ import { signOut, useSession } from "@/lib/auth";
 
 const navLinks = [
   { to: "/", label: "Home" },
-  { to: "/explore", label: "Explore Artists" },
+  { to: "/explore", label: "Explore" },
   { to: "/events", label: "Events" },
-  { to: "/stories", label: "Stories" },
   { to: "/impact", label: "Impact" },
   { to: "/partner", label: "Partner With Us" },
 ] as const;

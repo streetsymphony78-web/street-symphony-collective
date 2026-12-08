@@ -1,14 +1,20 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { artists, stories } from "@/lib/data";
+import { artists } from "@/lib/data";
+import { getPublishedArtistBySlug } from "@/lib/artist-profiles";
+import { getPublishedStories, getPublishedStoryBySlug } from "@/lib/content";
 import { StoryCard } from "@/components/site/StoryCard";
 import { Reveal } from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/stories/$slug")({
-  loader: ({ params }) => {
-    const story = stories.find((s) => s.slug === params.slug);
+  loader: async ({ params }) => {
+    const story = await getPublishedStoryBySlug(params.slug);
     if (!story) throw notFound();
+    const stories = await getPublishedStories().catch(() => []);
     const related = stories.filter((s) => s.slug !== story.slug).slice(0, 3);
-    const artist = story.relatedArtist ? artists.find((a) => a.slug === story.relatedArtist) : undefined;
+    const artist = story.relatedArtist
+      ? ((await getPublishedArtistBySlug(story.relatedArtist).catch(() => null)) ??
+        artists.find((a) => a.slug === story.relatedArtist))
+      : undefined;
     return { story, related, artist };
   },
   head: ({ loaderData }) => {

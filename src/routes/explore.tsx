@@ -1,7 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { useMemo, useState } from "react";
-import { artists, artForms, cities } from "@/lib/data";
+import { artists, artForms, cities, storyCategories } from "@/lib/data";
+import { safeStories } from "@/lib/content";
+import { StoryCard } from "@/components/site/StoryCard";
 import { getPublishedArtistProfiles } from "@/lib/artist-profiles";
 import { getSupabaseErrorMessage } from "@/lib/supabase";
 import { ArtistCard } from "@/components/site/ArtistCard";
@@ -9,22 +11,25 @@ import { Reveal } from "@/components/site/Reveal";
 import { Chip } from "@/components/site/ui";
 
 export const Route = createFileRoute("/explore")({
+  validateSearch: (search: Record<string, unknown>): { tab?: "stories" } =>
+    search["tab"] === "stories" ? { tab: "stories" } : {},
   loader: async () => {
+    const stories = await safeStories();
     try {
-      return { databaseArtists: await getPublishedArtistProfiles(), loadError: "" };
+      return { databaseArtists: await getPublishedArtistProfiles(), stories, loadError: "" };
     } catch (error) {
-      return { databaseArtists: [], loadError: getSupabaseErrorMessage(error) };
+      return { databaseArtists: [], stories, loadError: getSupabaseErrorMessage(error) };
     }
   },
   head: () => ({
     meta: [
-      { title: "Explore Artists — Street Symphony" },
+      { title: "Explore Artists & Stories — Street Symphony" },
       {
         name: "description",
         content:
           "Search and filter India's street and folk artists by art form, city, availability, and budget. Find your next artist.",
       },
-      { property: "og:title", content: "Explore Artists — Street Symphony" },
+      { property: "og:title", content: "Explore Artists & Stories — Street Symphony" },
       {
         property: "og:description",
         content: "Search and filter India's street and folk artists by art form, city, availability, and budget.",
@@ -40,7 +45,10 @@ const sortOptions = ["Recommended", "Most viewed", "Available soon", "Recently a
 const budgetOptions = ["Any budget", "Under ₹10,000", "₹10,000–₹20,000", "Above ₹20,000", "Quote available"] as const;
 
 function ExplorePage() {
-  const { databaseArtists, loadError } = Route.useLoaderData();
+  const { databaseArtists, stories, loadError } = Route.useLoaderData();
+  const tab = Route.useSearch().tab === "stories" ? "stories" : "artists";
+  const navigate = useNavigate({ from: "/explore" });
+  const [storyCategory, setStoryCategory] = useState("All");
   const [query, setQuery] = useState("");
   const [form, setForm] = useState<string | null>(null);
   const [city, setCity] = useState<string | null>(null);
@@ -86,14 +94,58 @@ function ExplorePage() {
     return list;
   }, [allArtists, query, form, city, budget, onlyAvailable, sort]);
 
+  const storyResults = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return stories.filter(
+      (story) =>
+        (storyCategory === "All" || story.category === storyCategory) &&
+        (!q ||
+          story.title.toLowerCase().includes(q) ||
+          story.excerpt.toLowerCase().includes(q) ||
+          story.author.toLowerCase().includes(q)),
+    );
+  }, [stories, query, storyCategory]);
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <Reveal>
-        <p className="eyebrow">Explore artists</p>
+        <p className="eyebrow">Explore</p>
         <h1 className="headline mt-3 text-5xl sm:text-6xl">
-          Find your next <span className="text-primary">artist.</span>
+          {tab === "artists" ? (
+            <>
+              Find your next <span className="text-primary">artist.</span>
+            </>
+          ) : (
+            <>
+              Stories from the <span className="text-primary">streets.</span>
+            </>
+          )}
         </h1>
       </Reveal>
+
+      <div className="mt-8 flex gap-1 border-b border-border" role="tablist" aria-label="Explore">
+        {(
+          [
+            ["artists", "Artists", allArtists.length],
+            ["stories", "Stories", stories.length],
+          ] as const
+        ).map(([key, label, count]) => (
+          <button
+            key={key}
+            role="tab"
+            aria-selected={tab === key}
+            onClick={() => {
+              setQuery("");
+              void navigate({ search: key === "stories" ? { tab: "stories" } : {}, replace: true });
+            }}
+            className={`border-b-2 px-5 py-3 font-display text-sm font-semibold uppercase tracking-widest transition-colors ${
+              tab === key ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {label} ({count})
+          </button>
+        ))}
+      </div>
 
       {loadError ? (
         <p role="status" className="mt-5 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
@@ -110,18 +162,20 @@ function ExplorePage() {
         >
           <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
           <label htmlFor="explore-search" className="sr-only">
-            Search artists, art forms, cities
+            {tab === "artists" ? "Search artists, art forms, cities" : "Search stories"}
           </label>
           <input
             id="explore-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search artists, art forms, cities…"
+            placeholder={tab === "artists" ? "Search artists, art forms, cities…" : "Search stories, authors…"}
             className="w-full bg-transparent text-sm focus:outline-none"
           />
         </form>
       </Reveal>
 
+      {tab === "artists" ? (
+        <>
       {/* Filters */}
       <Reveal delay={140}>
         <div className="mt-6 space-y-4">
@@ -205,6 +259,44 @@ function ExplorePage() {
             Clear all filters
           </button>
         </div>
+      )}
+        </>
+      ) : (
+        <>
+      <Reveal delay={140}>
+        <div className="mt-6 flex flex-wrap gap-2">
+          {storyCategories.map((c) => (
+            <Chip key={c} active={storyCategory === c} onClick={() => setStoryCategory(c)}>
+              {c}
+            </Chip>
+          ))}
+        </div>
+      </Reveal>
+
+      <div className="mt-10 border-t border-border pt-6">
+        <p className="text-sm text-muted-foreground" role="status">
+          <span className="font-semibold text-foreground">{storyResults.length}</span> stor
+          {storyResults.length === 1 ? "y" : "ies"} found
+        </p>
+      </div>
+
+      {storyResults.length > 0 ? (
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {storyResults.map((story, i) => (
+            <Reveal key={story.slug} delay={Math.min(i, 5) * 70}>
+              <StoryCard story={story} />
+            </Reveal>
+          ))}
+        </div>
+      ) : (
+        <div className="mt-16 rounded-2xl border border-dashed border-border bg-cream p-14 text-center">
+          <p className="headline text-3xl">Nothing filed here yet.</p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Our writers are out reporting. Try another category or search in the meantime.
+          </p>
+        </div>
+      )}
+        </>
       )}
     </div>
   );

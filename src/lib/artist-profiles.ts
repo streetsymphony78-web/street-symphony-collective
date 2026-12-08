@@ -32,7 +32,7 @@ export type ArtistProfileInput = {
   is_published: boolean;
 };
 
-type ArtistProfileRow = ArtistProfileInput & {
+export type ArtistProfileRow = ArtistProfileInput & {
   id: string;
   created_at: string;
 };
@@ -116,5 +116,29 @@ export async function createArtistProfile(profile: ArtistProfileInput) {
     role: "artist",
     art_description: profile.art_form,
   });
+  if (error) throw error;
+}
+
+export async function listArtistProfiles(): Promise<ArtistProfileRow[]> {
+  if (!supabase) throw new Error("Supabase is not configured.");
+  const { data, error } = await supabase
+    .from("artist_profiles")
+    .select("*")
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return data as ArtistProfileRow[];
+}
+
+export async function updateArtistProfile(id: string, profile: Partial<ArtistProfileInput>) {
+  if (!supabase) throw new Error("Supabase is not configured.");
+  const update: Record<string, unknown> = { ...profile, updated_at: new Date().toISOString() };
+  if (profile.art_form !== undefined) update["art_description"] = profile.art_form;
+  const { error } = await supabase.from("artist_profiles").update(update).eq("id", id);
+  if (error) throw error;
+}
+
+export async function deleteArtistProfile(id: string) {
+  if (!supabase) throw new Error("Supabase is not configured.");
+  const { error } = await supabase.from("artist_profiles").delete().eq("id", id);
   if (error) throw error;
 }

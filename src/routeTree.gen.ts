@@ -10,13 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as ImpactRouteImport } from './routes/impact'
 import { Route as JoinRouteImport } from './routes/join'
+import { Route as PartnerRouteImport } from './routes/partner'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminApplicationsRouteImport } from './routes/admin.applications'
 import { Route as AdminArtistsRouteImport } from './routes/admin.artists'
+import { Route as AdminBookersRouteImport } from './routes/admin.bookers'
+import { Route as AdminEventsRouteImport } from './routes/admin.events'
+import { Route as AdminPartnersRouteImport } from './routes/admin.partners'
+import { Route as AdminStoriesRouteImport } from './routes/admin.stories'
 import { Route as ArtistsSlugRouteImport } from './routes/artists.$slug'
 import { Route as StoriesIndexRouteImport } from './routes/stories.index'
 import { Route as StoriesSlugRouteImport } from './routes/stories.$slug'
@@ -24,6 +32,11 @@ import { Route as StoriesSlugRouteImport } from './routes/stories.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -51,15 +64,50 @@ const JoinRoute = JoinRouteImport.update({
   path: '/join',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PartnerRoute = PartnerRouteImport.update({
+  id: '/partner',
+  path: '/partner',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminApplicationsRoute = AdminApplicationsRouteImport.update({
+  id: '/applications',
+  path: '/applications',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminArtistsRoute = AdminArtistsRouteImport.update({
-  id: '/admin/artists',
-  path: '/admin/artists',
-  getParentRoute: () => rootRouteImport,
+  id: '/artists',
+  path: '/artists',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBookersRoute = AdminBookersRouteImport.update({
+  id: '/bookers',
+  path: '/bookers',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminEventsRoute = AdminEventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPartnersRoute = AdminPartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminStoriesRoute = AdminStoriesRouteImport.update({
+  id: '/stories',
+  path: '/stories',
+  getParentRoute: () => AdminRoute,
 } as any)
 const ArtistsSlugRoute = ArtistsSlugRouteImport.update({
   id: '/artists/$slug',
@@ -79,15 +127,23 @@ const StoriesSlugRoute = StoriesSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
   '/events': typeof EventsRoute
   '/explore': typeof ExploreRoute
   '/impact': typeof ImpactRoute
   '/join': typeof JoinRoute
+  '/partner': typeof PartnerRoute
   '/signup': typeof SignupRoute
+  '/admin/applications': typeof AdminApplicationsRoute
   '/admin/artists': typeof AdminArtistsRoute
+  '/admin/bookers': typeof AdminBookersRoute
+  '/admin/events': typeof AdminEventsRoute
+  '/admin/partners': typeof AdminPartnersRoute
+  '/admin/stories': typeof AdminStoriesRoute
   '/artists/$slug': typeof ArtistsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
+  '/admin/': typeof AdminIndexRoute
   '/stories/': typeof StoriesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -97,39 +153,62 @@ export interface FileRoutesByTo {
   '/explore': typeof ExploreRoute
   '/impact': typeof ImpactRoute
   '/join': typeof JoinRoute
+  '/partner': typeof PartnerRoute
   '/signup': typeof SignupRoute
+  '/admin/applications': typeof AdminApplicationsRoute
   '/admin/artists': typeof AdminArtistsRoute
+  '/admin/bookers': typeof AdminBookersRoute
+  '/admin/events': typeof AdminEventsRoute
+  '/admin/partners': typeof AdminPartnersRoute
+  '/admin/stories': typeof AdminStoriesRoute
   '/artists/$slug': typeof ArtistsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
+  '/admin': typeof AdminIndexRoute
   '/stories': typeof StoriesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
   '/events': typeof EventsRoute
   '/explore': typeof ExploreRoute
   '/impact': typeof ImpactRoute
   '/join': typeof JoinRoute
+  '/partner': typeof PartnerRoute
   '/signup': typeof SignupRoute
+  '/admin/applications': typeof AdminApplicationsRoute
   '/admin/artists': typeof AdminArtistsRoute
+  '/admin/bookers': typeof AdminBookersRoute
+  '/admin/events': typeof AdminEventsRoute
+  '/admin/partners': typeof AdminPartnersRoute
+  '/admin/stories': typeof AdminStoriesRoute
   '/artists/$slug': typeof ArtistsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
+  '/admin/': typeof AdminIndexRoute
   '/stories/': typeof StoriesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/auth'
     | '/events'
     | '/explore'
     | '/impact'
     | '/join'
+    | '/partner'
     | '/signup'
+    | '/admin/applications'
     | '/admin/artists'
+    | '/admin/bookers'
+    | '/admin/events'
+    | '/admin/partners'
+    | '/admin/stories'
     | '/artists/$slug'
     | '/stories/$slug'
+    | '/admin/'
     | '/stories/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -139,35 +218,51 @@ export interface FileRouteTypes {
     | '/explore'
     | '/impact'
     | '/join'
+    | '/partner'
     | '/signup'
+    | '/admin/applications'
     | '/admin/artists'
+    | '/admin/bookers'
+    | '/admin/events'
+    | '/admin/partners'
+    | '/admin/stories'
     | '/artists/$slug'
     | '/stories/$slug'
+    | '/admin'
     | '/stories'
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/auth'
     | '/events'
     | '/explore'
     | '/impact'
     | '/join'
+    | '/partner'
     | '/signup'
+    | '/admin/applications'
     | '/admin/artists'
+    | '/admin/bookers'
+    | '/admin/events'
+    | '/admin/partners'
+    | '/admin/stories'
     | '/artists/$slug'
     | '/stories/$slug'
+    | '/admin/'
     | '/stories/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
   AuthRoute: typeof AuthRoute
   EventsRoute: typeof EventsRoute
   ExploreRoute: typeof ExploreRoute
   ImpactRoute: typeof ImpactRoute
   JoinRoute: typeof JoinRoute
+  PartnerRoute: typeof PartnerRoute
   SignupRoute: typeof SignupRoute
-  AdminArtistsRoute: typeof AdminArtistsRoute
   ArtistsSlugRoute: typeof ArtistsSlugRoute
   StoriesSlugRoute: typeof StoriesSlugRoute
   StoriesIndexRoute: typeof StoriesIndexRoute
@@ -180,6 +275,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -217,6 +319,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JoinRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/partner': {
+      id: '/partner'
+      path: '/partner'
+      fullPath: '/partner'
+      preLoaderRoute: typeof PartnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signup': {
       id: '/signup'
       path: '/signup'
@@ -224,12 +333,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/applications': {
+      id: '/admin/applications'
+      path: '/applications'
+      fullPath: '/admin/applications'
+      preLoaderRoute: typeof AdminApplicationsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/artists': {
       id: '/admin/artists'
-      path: '/admin/artists'
+      path: '/artists'
       fullPath: '/admin/artists'
       preLoaderRoute: typeof AdminArtistsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/bookers': {
+      id: '/admin/bookers'
+      path: '/bookers'
+      fullPath: '/admin/bookers'
+      preLoaderRoute: typeof AdminBookersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/events': {
+      id: '/admin/events'
+      path: '/events'
+      fullPath: '/admin/events'
+      preLoaderRoute: typeof AdminEventsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/partners': {
+      id: '/admin/partners'
+      path: '/partners'
+      fullPath: '/admin/partners'
+      preLoaderRoute: typeof AdminPartnersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/stories': {
+      id: '/admin/stories'
+      path: '/stories'
+      fullPath: '/admin/stories'
+      preLoaderRoute: typeof AdminStoriesRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/artists/$slug': {
       id: '/artists/$slug'
@@ -255,15 +406,38 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteChildren {
+  AdminApplicationsRoute: typeof AdminApplicationsRoute
+  AdminArtistsRoute: typeof AdminArtistsRoute
+  AdminBookersRoute: typeof AdminBookersRoute
+  AdminEventsRoute: typeof AdminEventsRoute
+  AdminPartnersRoute: typeof AdminPartnersRoute
+  AdminStoriesRoute: typeof AdminStoriesRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminApplicationsRoute: AdminApplicationsRoute,
+  AdminArtistsRoute: AdminArtistsRoute,
+  AdminBookersRoute: AdminBookersRoute,
+  AdminEventsRoute: AdminEventsRoute,
+  AdminPartnersRoute: AdminPartnersRoute,
+  AdminStoriesRoute: AdminStoriesRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
   AuthRoute: AuthRoute,
   EventsRoute: EventsRoute,
   ExploreRoute: ExploreRoute,
   ImpactRoute: ImpactRoute,
   JoinRoute: JoinRoute,
+  PartnerRoute: PartnerRoute,
   SignupRoute: SignupRoute,
-  AdminArtistsRoute: AdminArtistsRoute,
   ArtistsSlugRoute: ArtistsSlugRoute,
   StoriesSlugRoute: StoriesSlugRoute,
   StoriesIndexRoute: StoriesIndexRoute,

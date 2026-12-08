@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { events } from "@/lib/data";
+import { events as staticEvents } from "@/lib/data";
+import { mergeBySlug, safeEvents } from "@/lib/content";
 import { EventCard } from "@/components/site/EventCard";
 import { Reveal } from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/events")({
+  loader: async () => ({ databaseEvents: await safeEvents() }),
   head: () => ({
     meta: [
       { title: "Events & Showcases — Street Symphony" },
@@ -26,6 +28,8 @@ export const Route = createFileRoute("/events")({
 });
 
 function EventsPage() {
+  const { databaseEvents } = Route.useLoaderData();
+  const events = mergeBySlug(staticEvents, databaseEvents);
   const [tab, setTab] = useState<"Upcoming" | "Past">("Upcoming");
   const list = events.filter((e) => (tab === "Upcoming" ? !e.past : e.past));
 

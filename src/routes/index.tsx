@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin, Search } from "lucide-react";
 import { useState } from "react";
-import { artists, events, images, impactStats, stories, testimonials } from "@/lib/data";
+import { artists, events as staticEvents, images, impactStats, testimonials } from "@/lib/data";
+import { mergeBySlug, safeEvents, safeStories } from "@/lib/content";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { ArtistCard } from "@/components/site/ArtistCard";
@@ -11,6 +12,10 @@ import { Chip, StatBlock } from "@/components/site/ui";
 import botanical from "@/assets/botanical.png";
 
 export const Route = createFileRoute("/")({
+  loader: async () => {
+    const [databaseEvents, stories] = await Promise.all([safeEvents(), safeStories()]);
+    return { databaseEvents, stories };
+  },
   head: () => ({
     meta: [
       { title: "Street Symphony — Discover the voices that make India sing" },
@@ -323,6 +328,8 @@ function HowItWorks() {
 /* ---------------- Events ---------------- */
 
 function UpcomingEvents() {
+  const { databaseEvents } = Route.useLoaderData();
+  const events = mergeBySlug(staticEvents, databaseEvents);
   const upcoming = events.filter((e) => !e.past).slice(0, 3);
   return (
     <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
@@ -357,6 +364,7 @@ function UpcomingEvents() {
 /* ---------------- Stories ---------------- */
 
 function StoriesSection() {
+  const { stories } = Route.useLoaderData();
   const [lead, ...rest] = stories;
   if (!lead) return null;
   return (
