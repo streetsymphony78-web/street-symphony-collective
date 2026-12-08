@@ -1,27 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { BookerAuthCard } from "@/components/auth/BookerAuthCard";
+import { AuthCard } from "@/components/auth/AuthCard";
 
 export const Route = createFileRoute("/auth")({
+  validateSearch: (search: Record<string, unknown>): { redirect?: string | undefined } => ({
+    redirect: typeof search["redirect"] === "string" ? search["redirect"] : undefined,
+  }),
   head: () => ({
     meta: [
-      { title: "Booker login — Street Symphony" },
-      {
-        name: "description",
-        content: "Sign in as a booker to request artists, track availability, and manage your events.",
-      },
-      { property: "og:title", content: "Booker login — Street Symphony" },
-      {
-        property: "og:description",
-        content: "Bookers can sign in with their mobile number and name to request artists for events.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Log in — Street Symphony" },
+      { name: "description", content: "Log in to share your story or send an enquiry about an artist or event." },
     ],
   }),
-  component: BookerAuthPage,
+  component: LoginPage,
 });
 
-function BookerAuthPage() {
-  return <BookerAuthCard mode="login" />;
+function LoginPage() {
+  const { redirect } = Route.useSearch();
+  return <AuthCard mode="login" redirect={redirect} />;
 }

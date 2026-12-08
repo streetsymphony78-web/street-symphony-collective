@@ -18,6 +18,8 @@ export const Route = createFileRoute("/admin")({
 const sections = [
   { to: "/admin", label: "Overview", exact: true },
   { to: "/admin/applications", label: "Applications" },
+  { to: "/admin/enquiries", label: "Enquiries" },
+  { to: "/admin/submissions", label: "Submissions" },
   { to: "/admin/artists", label: "Artists" },
   { to: "/admin/events", label: "Events" },
   { to: "/admin/stories", label: "Stories" },

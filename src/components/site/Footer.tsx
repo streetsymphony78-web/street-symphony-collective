@@ -22,7 +22,7 @@ const columns = [
   {
     title: "For Bookers",
     links: [
-      { label: "Book an Artist", to: "/book" },
+      { label: "Book an Artist", to: "/explore" },
       { label: "Booker Login", to: "/auth" },
       { label: "Booking Support", to: "/contact" },
     ],

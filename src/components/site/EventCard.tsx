@@ -1,3 +1,4 @@
+import { EnquiryDialog } from "@/components/site/EnquiryDialog";
 import type { EventItem } from "@/lib/data";
 
 export function EventCard({ event }: { event: EventItem }) {
@@ -29,9 +30,14 @@ export function EventCard({ event }: { event: EventItem }) {
           <span className="font-semibold text-foreground">Lineup:</span> {event.lineup.join(", ")}
         </p>
         {!event.past && (
-          <button className="mt-auto w-fit rounded-full border border-primary px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
-            Attend / Register
-          </button>
+          <EnquiryDialog
+            kind="event"
+            subjectSlug={event.slug}
+            subjectName={event.name}
+            className="mt-auto w-fit rounded-full border border-primary px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+          >
+            Enquire / Register
+          </EnquiryDialog>
         )}
       </div>
     </article>

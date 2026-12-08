@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { signOut, useSession } from "@/lib/auth";
+import { memberSignOut, useMember } from "@/lib/member";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -14,7 +14,7 @@ const navLinks = [
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const session = useSession();
+  const { member: session } = useMember();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -57,14 +57,14 @@ export function Navbar() {
           {session ? (
             <>
               <Link
-                to="/dashboard"
+                to="/account"
                 className="rounded-full px-4 py-2 text-sm font-semibold text-cream transition-colors hover:text-cream/80"
               >
-                Dashboard
+                My Account
               </Link>
               <button
                 onClick={() => {
-                  signOut();
+                  void memberSignOut();
                   navigate({ to: "/" });
                 }}
                 className="rounded-full border border-cream/25 px-4 py-2 text-sm font-semibold text-cream transition-colors hover:bg-cream/10"
@@ -89,7 +89,7 @@ export function Navbar() {
             </>
           )}
           <Link
-            to="/book"
+            to="/explore"
             className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-terracotta"
           >
             Book an Artist
@@ -98,7 +98,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2 lg:hidden">
           <Link
-            to="/book"
+            to="/explore"
             className="rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground"
           >
             Book
@@ -137,15 +137,15 @@ export function Navbar() {
               {session ? (
                 <>
                   <Link
-                    to="/dashboard"
+                    to="/account"
                     onClick={() => setOpen(false)}
                     className="flex-1 rounded-full border border-border px-4 py-3 text-center text-sm font-semibold"
                   >
-                    Dashboard
+                    My Account
                   </Link>
                   <button
                     onClick={() => {
-                      signOut();
+                      void memberSignOut();
                       setOpen(false);
                       navigate({ to: "/" });
                     }}

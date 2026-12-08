@@ -18,6 +18,8 @@ const tables = [
   { key: "stories", table: "stories" },
   { key: "partners", table: "partner_enquiries", filter: ["status", "new"] },
   { key: "bookers", table: "booker_profiles" },
+  { key: "enquiries", table: "enquiries", filter: ["status", "new"] },
+  { key: "submissions", table: "story_submissions", filter: ["status", "pending"] },
 ] as const;
 
 function AdminOverview() {
@@ -43,6 +45,8 @@ function AdminOverview() {
     { label: "Stories", value: counts["stories"], to: "/admin/stories", hint: "Write and publish articles" },
     { label: "New partner enquiries", value: counts["partners"], to: "/admin/partners", hint: "Organisations wanting to work with us" },
     { label: "Booker sign-ups", value: counts["bookers"], to: "/admin/bookers", hint: "People who want to book artists" },
+    { label: "New enquiries", value: counts["enquiries"], to: "/admin/enquiries", hint: "Artist availability and event questions" },
+    { label: "Stories to review", value: counts["submissions"], to: "/admin/submissions", hint: "Submitted by artists" },
   ] as const;
 
   return (

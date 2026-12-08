@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as EventsRouteImport } from './routes/events'
@@ -17,14 +18,17 @@ import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as ImpactRouteImport } from './routes/impact'
 import { Route as JoinRouteImport } from './routes/join'
 import { Route as PartnerRouteImport } from './routes/partner'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminApplicationsRouteImport } from './routes/admin.applications'
 import { Route as AdminArtistsRouteImport } from './routes/admin.artists'
 import { Route as AdminBookersRouteImport } from './routes/admin.bookers'
+import { Route as AdminEnquiriesRouteImport } from './routes/admin.enquiries'
 import { Route as AdminEventsRouteImport } from './routes/admin.events'
 import { Route as AdminPartnersRouteImport } from './routes/admin.partners'
 import { Route as AdminStoriesRouteImport } from './routes/admin.stories'
+import { Route as AdminSubmissionsRouteImport } from './routes/admin.submissions'
 import { Route as ArtistsSlugRouteImport } from './routes/artists.$slug'
 import { Route as StoriesIndexRouteImport } from './routes/stories.index'
 import { Route as StoriesSlugRouteImport } from './routes/stories.$slug'
@@ -32,6 +36,11 @@ import { Route as StoriesSlugRouteImport } from './routes/stories.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -69,6 +78,11 @@ const PartnerRoute = PartnerRouteImport.update({
   path: '/partner',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
@@ -94,6 +108,11 @@ const AdminBookersRoute = AdminBookersRouteImport.update({
   path: '/bookers',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminEnquiriesRoute = AdminEnquiriesRouteImport.update({
+  id: '/enquiries',
+  path: '/enquiries',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminEventsRoute = AdminEventsRouteImport.update({
   id: '/events',
   path: '/events',
@@ -107,6 +126,11 @@ const AdminPartnersRoute = AdminPartnersRouteImport.update({
 const AdminStoriesRoute = AdminStoriesRouteImport.update({
   id: '/stories',
   path: '/stories',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSubmissionsRoute = AdminSubmissionsRouteImport.update({
+  id: '/submissions',
+  path: '/submissions',
   getParentRoute: () => AdminRoute,
 } as any)
 const ArtistsSlugRoute = ArtistsSlugRouteImport.update({
@@ -127,6 +151,7 @@ const StoriesSlugRoute = StoriesSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
   '/events': typeof EventsRoute
@@ -134,13 +159,16 @@ export interface FileRoutesByFullPath {
   '/impact': typeof ImpactRoute
   '/join': typeof JoinRoute
   '/partner': typeof PartnerRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/admin/applications': typeof AdminApplicationsRoute
   '/admin/artists': typeof AdminArtistsRoute
   '/admin/bookers': typeof AdminBookersRoute
+  '/admin/enquiries': typeof AdminEnquiriesRoute
   '/admin/events': typeof AdminEventsRoute
   '/admin/partners': typeof AdminPartnersRoute
   '/admin/stories': typeof AdminStoriesRoute
+  '/admin/submissions': typeof AdminSubmissionsRoute
   '/artists/$slug': typeof ArtistsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -148,19 +176,23 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
   '/events': typeof EventsRoute
   '/explore': typeof ExploreRoute
   '/impact': typeof ImpactRoute
   '/join': typeof JoinRoute
   '/partner': typeof PartnerRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/admin/applications': typeof AdminApplicationsRoute
   '/admin/artists': typeof AdminArtistsRoute
   '/admin/bookers': typeof AdminBookersRoute
+  '/admin/enquiries': typeof AdminEnquiriesRoute
   '/admin/events': typeof AdminEventsRoute
   '/admin/partners': typeof AdminPartnersRoute
   '/admin/stories': typeof AdminStoriesRoute
+  '/admin/submissions': typeof AdminSubmissionsRoute
   '/artists/$slug': typeof ArtistsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
   '/admin': typeof AdminIndexRoute
@@ -169,6 +201,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRoute
   '/events': typeof EventsRoute
@@ -176,13 +209,16 @@ export interface FileRoutesById {
   '/impact': typeof ImpactRoute
   '/join': typeof JoinRoute
   '/partner': typeof PartnerRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/admin/applications': typeof AdminApplicationsRoute
   '/admin/artists': typeof AdminArtistsRoute
   '/admin/bookers': typeof AdminBookersRoute
+  '/admin/enquiries': typeof AdminEnquiriesRoute
   '/admin/events': typeof AdminEventsRoute
   '/admin/partners': typeof AdminPartnersRoute
   '/admin/stories': typeof AdminStoriesRoute
+  '/admin/submissions': typeof AdminSubmissionsRoute
   '/artists/$slug': typeof ArtistsSlugRoute
   '/stories/$slug': typeof StoriesSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -192,6 +228,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/account'
     | '/admin'
     | '/auth'
     | '/events'
@@ -199,13 +236,16 @@ export interface FileRouteTypes {
     | '/impact'
     | '/join'
     | '/partner'
+    | '/reset-password'
     | '/signup'
     | '/admin/applications'
     | '/admin/artists'
     | '/admin/bookers'
+    | '/admin/enquiries'
     | '/admin/events'
     | '/admin/partners'
     | '/admin/stories'
+    | '/admin/submissions'
     | '/artists/$slug'
     | '/stories/$slug'
     | '/admin/'
@@ -213,19 +253,23 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/account'
     | '/auth'
     | '/events'
     | '/explore'
     | '/impact'
     | '/join'
     | '/partner'
+    | '/reset-password'
     | '/signup'
     | '/admin/applications'
     | '/admin/artists'
     | '/admin/bookers'
+    | '/admin/enquiries'
     | '/admin/events'
     | '/admin/partners'
     | '/admin/stories'
+    | '/admin/submissions'
     | '/artists/$slug'
     | '/stories/$slug'
     | '/admin'
@@ -233,6 +277,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/account'
     | '/admin'
     | '/auth'
     | '/events'
@@ -240,13 +285,16 @@ export interface FileRouteTypes {
     | '/impact'
     | '/join'
     | '/partner'
+    | '/reset-password'
     | '/signup'
     | '/admin/applications'
     | '/admin/artists'
     | '/admin/bookers'
+    | '/admin/enquiries'
     | '/admin/events'
     | '/admin/partners'
     | '/admin/stories'
+    | '/admin/submissions'
     | '/artists/$slug'
     | '/stories/$slug'
     | '/admin/'
@@ -255,6 +303,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountRoute: typeof AccountRoute
   AdminRoute: typeof AdminRouteWithChildren
   AuthRoute: typeof AuthRoute
   EventsRoute: typeof EventsRoute
@@ -262,6 +311,7 @@ export interface RootRouteChildren {
   ImpactRoute: typeof ImpactRoute
   JoinRoute: typeof JoinRoute
   PartnerRoute: typeof PartnerRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SignupRoute: typeof SignupRoute
   ArtistsSlugRoute: typeof ArtistsSlugRoute
   StoriesSlugRoute: typeof StoriesSlugRoute
@@ -275,6 +325,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -326,6 +383,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PartnerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signup': {
       id: '/signup'
       path: '/signup'
@@ -361,6 +425,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminBookersRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/enquiries': {
+      id: '/admin/enquiries'
+      path: '/enquiries'
+      fullPath: '/admin/enquiries'
+      preLoaderRoute: typeof AdminEnquiriesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/events': {
       id: '/admin/events'
       path: '/events'
@@ -380,6 +451,13 @@ declare module '@tanstack/react-router' {
       path: '/stories'
       fullPath: '/admin/stories'
       preLoaderRoute: typeof AdminStoriesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/submissions': {
+      id: '/admin/submissions'
+      path: '/submissions'
+      fullPath: '/admin/submissions'
+      preLoaderRoute: typeof AdminSubmissionsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/artists/$slug': {
@@ -410,9 +488,11 @@ interface AdminRouteChildren {
   AdminApplicationsRoute: typeof AdminApplicationsRoute
   AdminArtistsRoute: typeof AdminArtistsRoute
   AdminBookersRoute: typeof AdminBookersRoute
+  AdminEnquiriesRoute: typeof AdminEnquiriesRoute
   AdminEventsRoute: typeof AdminEventsRoute
   AdminPartnersRoute: typeof AdminPartnersRoute
   AdminStoriesRoute: typeof AdminStoriesRoute
+  AdminSubmissionsRoute: typeof AdminSubmissionsRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
@@ -420,9 +500,11 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminApplicationsRoute: AdminApplicationsRoute,
   AdminArtistsRoute: AdminArtistsRoute,
   AdminBookersRoute: AdminBookersRoute,
+  AdminEnquiriesRoute: AdminEnquiriesRoute,
   AdminEventsRoute: AdminEventsRoute,
   AdminPartnersRoute: AdminPartnersRoute,
   AdminStoriesRoute: AdminStoriesRoute,
+  AdminSubmissionsRoute: AdminSubmissionsRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 
@@ -430,6 +512,7 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountRoute: AccountRoute,
   AdminRoute: AdminRouteWithChildren,
   AuthRoute: AuthRoute,
   EventsRoute: EventsRoute,
@@ -437,6 +520,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImpactRoute: ImpactRoute,
   JoinRoute: JoinRoute,
   PartnerRoute: PartnerRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SignupRoute: SignupRoute,
   ArtistsSlugRoute: ArtistsSlugRoute,
   StoriesSlugRoute: StoriesSlugRoute,

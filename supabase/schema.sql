@@ -350,3 +350,84 @@ create policy "Admins can delete partner enquiries"
 -- update auth.users
 -- set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
 -- where email = lower('admin@example.com');
+-- ---------------------------------------------------------------------------
+-- Member features (signed-in artists / bookers)
+-- Run after the sections above. Members are ordinary Supabase Auth users;
+-- only app_metadata.role = 'admin' grants admin access.
+-- ---------------------------------------------------------------------------
+
+-- Stories submitted by artists for the editorial team to review.
+create table if not exists public.story_submissions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  author_name text not null,
+  author_email text not null default '',
+  title text not null,
+  story text not null,
+  image_url text not null default '',
+  status text not null default 'pending',
+  admin_notes text,
+  created_at timestamptz not null default now()
+);
+
+alter table public.story_submissions enable row level security;
+
+drop policy if exists "Members can submit stories" on public.story_submissions;
+create policy "Members can submit stories"
+  on public.story_submissions for insert to authenticated
+  with check (user_id = auth.uid());
+
+drop policy if exists "Members can read own story submissions" on public.story_submissions;
+create policy "Members can read own story submissions"
+  on public.story_submissions for select to authenticated
+  using (user_id = auth.uid() or (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+drop policy if exists "Admins can update story submissions" on public.story_submissions;
+create policy "Admins can update story submissions"
+  on public.story_submissions for update to authenticated
+  using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
+  with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+drop policy if exists "Admins can delete story submissions" on public.story_submissions;
+create policy "Admins can delete story submissions"
+  on public.story_submissions for delete to authenticated
+  using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+-- Availability / booking enquiries about a specific artist or event.
+create table if not exists public.enquiries (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  kind text not null check (kind in ('artist', 'event')),
+  subject_slug text not null,
+  subject_name text not null,
+  name text not null,
+  email text not null,
+  phone text not null default '',
+  preferred_date date,
+  message text not null default '',
+  status text not null default 'new',
+  created_at timestamptz not null default now()
+);
+
+alter table public.enquiries enable row level security;
+
+drop policy if exists "Members can send enquiries" on public.enquiries;
+create policy "Members can send enquiries"
+  on public.enquiries for insert to authenticated
+  with check (user_id = auth.uid());
+
+drop policy if exists "Members can read own enquiries" on public.enquiries;
+create policy "Members can read own enquiries"
+  on public.enquiries for select to authenticated
+  using (user_id = auth.uid() or (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+drop policy if exists "Admins can update enquiries" on public.enquiries;
+create policy "Admins can update enquiries"
+  on public.enquiries for update to authenticated
+  using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
+  with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+drop policy if exists "Admins can delete enquiries" on public.enquiries;
+create policy "Admins can delete enquiries"
+  on public.enquiries for delete to authenticated
+  using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');

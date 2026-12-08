@@ -86,7 +86,7 @@ function Hero() {
               Explore Artists
             </Link>
             <Link
-              to="/book"
+              to="/explore"
               className="rounded-full border border-cocoa/30 px-7 py-3.5 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
             >
               Book an Artist
@@ -560,7 +560,7 @@ function PartnerCta() {
               Start a Partnership <span aria-hidden>→</span>
             </Link>
             <Link
-              to="/book"
+              to="/explore"
               className="rounded-full border border-cream/30 px-8 py-3.5 text-sm font-semibold text-cream transition-colors hover:border-cream"
             >
               Book an Artist

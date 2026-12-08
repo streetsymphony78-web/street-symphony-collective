@@ -3,6 +3,7 @@ import { Heart, MapPin, Play, Star, X } from "lucide-react";
 import { useState } from "react";
 import { artists } from "@/lib/data";
 import { getPublishedArtistBySlug } from "@/lib/artist-profiles";
+import { EnquiryDialog } from "@/components/site/EnquiryDialog";
 import { Reveal } from "@/components/site/Reveal";
 import botanical from "@/assets/botanical.png";
 
@@ -117,12 +118,14 @@ function ArtistProfile() {
             <p className="mt-5 max-w-lg leading-relaxed text-muted-foreground">{artist.tagline}</p>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                to="/book"
+              <EnquiryDialog
+                kind="artist"
+                subjectSlug={artist.slug}
+                subjectName={artist.name}
                 className="rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-terracotta"
               >
                 Book This Artist
-              </Link>
+              </EnquiryDialog>
               <button
                 onClick={() => setSaved((v) => !v)}
                 aria-pressed={saved}
@@ -315,12 +318,14 @@ function ArtistProfile() {
             <p className="eyebrow">Pricing</p>
             <p className="mt-2 font-display text-4xl font-bold">{artist.price}</p>
             <p className="mt-1 text-sm text-muted-foreground">{artist.priceNote}</p>
-            <Link
-              to="/book"
-              className="mt-6 block rounded-full bg-primary px-6 py-3.5 text-center text-sm font-semibold text-primary-foreground transition-colors hover:bg-terracotta"
+            <EnquiryDialog
+              kind="artist"
+              subjectSlug={artist.slug}
+              subjectName={artist.name}
+              className="mt-6 block w-full rounded-full bg-primary px-6 py-3.5 text-center text-sm font-semibold text-primary-foreground transition-colors hover:bg-terracotta"
             >
-              Request Booking <span aria-hidden>→</span>
-            </Link>
+              Check availability <span aria-hidden>→</span>
+            </EnquiryDialog>
             <p className="mt-4 text-center text-xs text-muted-foreground">
               Typically responds within 2 days. No payment taken until the artist accepts.
             </p>
